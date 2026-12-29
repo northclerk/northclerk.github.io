@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Cellar offline drive</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Cellar is a hard drive with an AI and a full library that work with no internet. Built to order.">
+<link rel="canonical" href="https://northclerk.com/cellar/">
+<meta property="og:title" content="Cellar: when the internet goes, this stays."><meta property="og:description" content="A hard drive with an AI and a full library that work with no internet. Built to order, $349.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e9503a'/%3E%3Cpath d='M0 16h32v16H0z' fill='%23331a2b'/%3E%3Crect x='9' y='19' width='14' height='8' rx='2' fill='%23ffe45c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#e9503a;--glow:#ffb59b;--earth:#331a2b;--deep:#22101d;--mint:#c4ead8;--lemon:#ffe45c;--pale:#fff4ef;--rose:#e9c3c4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--earth);color:var(--pale);font:400 17px/1.55 Archivo,"Segoe UI",system-ui,sans-serif;color-scheme:light;overflow-x:clip}
+h1,h2{font-weight:850;font-stretch:120%;line-height:1.03;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,6.2vw,76px)}h2{font-size:clamp(31px,4.2vw,52px)}
+h3{font-size:19px;line-height:1.25;font-weight:750;margin:0}
+p{margin:0;max-width:62ch;text-wrap:pretty}
+a{color:inherit}
+.band{padding:clamp(56px,8vw,112px) max(5vw,20px)}.in{max-width:1180px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:12px;background:var(--lemon);color:var(--deep);font:750 17px/1 Archivo,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer;transition:transform .14s cubic-bezier(.23,1,.32,1),background .15s ease}
+.btn:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px;box-shadow:0 0 0 3px var(--lemon)}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:#fff}.dark:hover{background:#4d2a42!important}nav a:hover{text-decoration:underline}}
+
+/* top: sky, then the ground opens */
+header{background:linear-gradient(#d83f30,var(--sky) 40%,#f58a6c 78%,var(--glow));color:#fff}
+nav{display:flex;align-items:center;gap:26px;max-width:1180px;margin:auto;padding:22px 0;font-weight:650}
+nav b{font-size:23px;font-weight:850;font-stretch:120%;margin-right:auto;letter-spacing:-.02em}
+nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.top{padding:0 max(5vw,20px)}
+.lead{max-width:1180px;margin:auto;padding:clamp(16px,2.4vw,34px) 0 0;color:var(--deep)}
+.lead h1{max-width:22ch;color:#fff}.lead p{font-size:clamp(18px,1.6vw,21px);margin:18px 0 24px;max-width:56ch;font-weight:550}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}.lead small{font-size:15.5px;font-weight:600}
+.scene{display:block;width:100%;height:clamp(500px,56vw,800px);margin-top:clamp(-250px,-14vw,-40px)}
+.lead,nav{position:relative;z-index:1}
+
+/* shelf */
+.shelf{background:var(--earth)}
+.shelf .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 22px;margin-top:22px;padding:0 clamp(0px,2vw,26px);border-bottom:14px solid #8a4a3f;box-shadow:0 10px 0 #22101d}
+.jar{display:grid;grid-template-rows:20px 1fr;justify-items:center;padding-top:34px}
+.jar i{width:64%;height:20px;border-radius:6px 6px 0 0;background:var(--c)}
+.jar div{width:100%;min-height:158px;border-radius:26px 26px 8px 8px;padding:20px 16px;background:linear-gradient(90deg,#fff3 0 7%,#0000 7%),var(--g);color:var(--deep)}
+.jar p{font-size:15.5px;line-height:1.42;margin-top:8px}
+.shelf .note{margin-top:44px;color:var(--rose);font-size:16px}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px 60px;align-items:end;margin-bottom:26px}
+
+/* plug in */
+.plug{background:var(--mint);color:var(--deep)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px 64px;align-items:center}
+ol{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:24px}ol p{margin-top:4px}
+.screen{background:#1d1420;border-radius:20px 20px 6px 6px;padding:14px 14px 20px}
+.base{height:18px;margin:0 -3%;border-radius:3px 3px 16px 16px;background:linear-gradient(#a99fa9,#776a78)}
+.ui{background:#f7f6f1;border-radius:8px;padding:clamp(16px,2.4vw,28px)}
+.ui strong{display:block;font-size:clamp(20px,2.2vw,27px);font-weight:800}
+.ui .talk{background:#a8301f;color:#fff;border-radius:10px;padding:16px 18px;margin:14px 0 12px;font-weight:750;font-size:19px}
+.ui .talk span{display:block;font-weight:450;font-size:14.5px;margin-top:2px}
+.ui ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.ui li{background:#fff;box-shadow:inset 0 0 0 1px #d9d2d4;border-radius:9px;padding:12px 11px;font-weight:700;font-size:15px;line-height:1.25}
+
+/* memory */
+.mem{background:var(--deep)}
+.bars{display:grid;gap:14px;margin-top:36px}
+.bar{display:grid;grid-template-columns:130px minmax(0,1fr);gap:18px;align-items:center}
+.bar b{font-size:25px;font-weight:800;font-variant-numeric:tabular-nums}
+.bar div{background:var(--b);color:var(--deep);border-radius:10px;padding:15px 18px;width:var(--w);font-weight:700}
+.bar span{display:block;font-weight:450;font-size:15.5px}
+
+/* straight talk */
+.talks{background:#f58a6c;color:var(--deep)}
+dl{margin:40px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 64px}dt{font-weight:800;font-size:20px}dd{margin:6px 0 0}
+
+/* order */
+.order{background:var(--lemon);color:var(--deep)}
+.price{font-size:clamp(64px,10vw,128px);font-weight:880;font-stretch:120%;letter-spacing:-.04em;line-height:1;margin:18px 0 10px}
+form{background:#fff;border-radius:22px;padding:clamp(20px,3vw,34px);display:grid;gap:16px}
+label{font-weight:700;font-size:16px;display:grid;gap:6px}
+input,select,textarea{width:100%;min-height:50px;border:1.5px solid #8b7484;border-radius:10px;padding:12px 14px;font:450 17px/1.4 Archivo,"Segoe UI",sans-serif;background:#fff;color:var(--deep)}
+textarea{min-height:92px;resize:vertical}.dark{background:var(--deep);color:#fff}
+#out{font-size:16px;overflow-wrap:anywhere}#out:empty{display:none}
+.order ul{padding-left:20px;margin:20px 0 0;display:grid;gap:8px}
+footer{background:var(--deep);color:var(--rose);padding:40px max(5vw,20px);font-size:15px}footer p{max-width:90ch;margin-top:8px}
+@media(max-width:860px){
+ .two,.head,dl{grid-template-columns:minmax(0,1fr)}.head{align-items:start}
+ .shelf .row{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:0;box-shadow:none;padding:0;margin:0}.jar{border-bottom:12px solid #8a4a3f;padding-inline:7px}
+ nav a:not(.keep){display:none}
+ .scene{height:600px;margin-top:-110px}
+}
+@media(max-width:480px){.jar div{padding:16px 12px}.ui ul{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:minmax(0,1fr);gap:6px}.bar div{width:max(var(--w),62%)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style></head><body>
+
+<header>
+<div class="top"><nav aria-label="Main"><b>Cellar</b><a href="#shelf">What's on it</a><a href="#how">How it works</a><a href="#talk">Straight answers</a><a class="keep" href="#order">Order</a></nav>
+<div class="lead"><h1>When the internet goes, this stays.</h1>
+<p>One hard drive with an AI you can talk to and a library you can search. No signal needed. Plug it in and double-click.</p>
+<div class="go"><a class="btn" href="#order">Order one, $349</a><small>Built after you order. Nothing to pay today.</small></div></div></div>
+
+<svg class="scene" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A dark town under a red sky. Below it, a lit cellar with a laptop, a glowing drive and shelves of jars.">
+<defs>
+<linearGradient id="wall" x2="0" y2="1"><stop stop-color="#d3f3e4"/><stop offset="1" stop-color="#93cdb5"/></linearGradient>
+<linearGradient id="soil" x2="0" y2="1"><stop stop-color="#5b2c3b"/><stop offset="1" stop-color="#331a2b"/></linearGradient>
+<radialGradient id="lamp"><stop stop-color="#fff6b8" stop-opacity=".95"/><stop offset="1" stop-color="#fff6b8" stop-opacity="0"/></radialGradient>
+<linearGradient id="scr" x2="1" y2="1"><stop stop-color="#fffbe6"/><stop offset="1" stop-color="#ffe9a0"/></linearGradient>
+<clipPath id="room"><path d="M400 440q0-34 34-34h572q34 0 34 34v300H400z"/></clipPath>
+</defs>
+<circle cx="1105" cy="150" r="92" fill="#ffd9b8"/><path d="M1105 58a92 92 0 0 1 0 184 118 118 0 0 0 0-184" fill="#ffc49c"/>
+<path d="M0 262q160-70 330-30t330-14 360 6 420-34v160H0z" fill="#ef7a63"/>
+<path d="M0 300q240-46 470-10t470-6 500-10v90H0z" fill="#b9434a"/>
+<!-- dark town -->
+<g fill="#6d2a40"><path d="M60 312v-66l34-26 34 26v66zM150 312v-92h46v92zM212 312v-52l28-20 28 20v52zM1190 312v-108h52v108zM1258 312v-60l32-24 32 24v60zM1340 312v-84h58v84z"/>
+<path transform="translate(430 0)" d="M330 312l22-150h8l22 150h-7l-7-48h-24l-7 48zM322 184h68v6h-68zM330 210h52v5h-52z"/><path d="M1040 312l22-150h8l22 150h-7l-7-48h-24l-7 48zM1032 184h68v6h-68zM1040 210h52v5h-52z"/></g>
+<g fill="none" stroke="#6d2a40" stroke-width="3"><path d="M820 187q107 56 212 0M754 187q-70 34-106 122M1098 187q160 44 342 10"/></g>
+<g fill="#4c1d33"><path d="M76 262h14v16H76zM100 262h14v16h-14zM160 236h10v14h-10zM178 236h10v14h-10zM160 262h10v14h-10zM178 262h10v14h-10zM1202 222h12v16h-12zM1222 222h12v16h-12zM1202 254h12v16h-12zM1222 254h12v16h-12zM1354 246h12v14h-12zM1374 246h12v14h-12z"/></g>
+<!-- ground -->
+<path d="M0 312h1440v488H0z" fill="url(#soil)"/><path d="M0 306q90-8 180 0t180 0 180 0 180 0 180 0 180 0 180 0 180 0v18H0z" fill="#8a3a45"/>
+<g fill="#6f3a48"><ellipse cx="120" cy="420" rx="44" ry="20"/><ellipse cx="280" cy="560" rx="58" ry="26"/><ellipse cx="90" cy="680" rx="66" ry="26"/><ellipse cx="1190" cy="440" rx="52" ry="22"/><ellipse cx="1340" cy="580" rx="60" ry="28"/><ellipse cx="1160" cy="690" rx="46" ry="20"/></g>
+<g fill="#83485a"><path d="M76 420a44 20 0 0 1 82-10 60 22 0 0 0-82 10M222 560a58 26 0 0 1 108-13 76 28 0 0 0-108 13M1138 440a52 22 0 0 1 96-11 70 25 0 0 0-96 11M1280 580a60 28 0 0 1 112-14 80 30 0 0 0-112 14"/></g>
+<!-- room -->
+<path d="M376 440q0-58 58-58h572q58 0 58 58v324H376z" fill="#22101d"/>
+<path d="M400 440q0-34 34-34h572q34 0 34 34v300H400z" fill="url(#wall)"/>
+<g clip-path="url(#room)"><path d="M400 700h640v60H400z" fill="#a5604d"/><path d="M400 700h640v8H400z" fill="#c67c62"/>
+<g stroke="#7fbda3" stroke-width="3" opacity=".6"><path d="M400 480h640M400 554h640M400 628h640M520 406v74M700 406v74M880 406v74M610 480v74M790 480v74M970 480v74M520 554v74M700 554v74M880 554v74"/></g>
+<circle cx="720" cy="470" r="230" fill="url(#lamp)"/></g>
+<!-- hatch + ladder -->
+<path d="M936 300h84v108h-84z" fill="#c4ead8"/><path d="M936 300h20v108h-20z" fill="#93cdb5"/><path d="M926 296l78-46 10 12-74 46z" fill="#4c1d33"/>
+<g fill="#8a4a3f"><path d="M946 316h9v388h-9zM1000 316h9v388h-9z"/><path d="M946 350h63v9h-63zM946 398h63v9h-63zM946 446h63v9h-63zM946 494h63v9h-63zM946 542h63v9h-63zM946 590h63v9h-63zM946 638h63v9h-63z"/></g>
+<!-- shelves -->
+<g id="jars"><path d="M424 512h138v10H424zM424 604h138v10H424z" fill="#7a3f38"/>
+<g><rect x="434" y="468" width="32" height="44" rx="7" fill="#e9503a"/><rect x="438" y="460" width="24" height="9" rx="3" fill="#4c1d33"/><rect x="474" y="474" width="34" height="38" rx="7" fill="#f3b04c"/><rect x="478" y="466" width="26" height="9" rx="3" fill="#4c1d33"/><rect x="516" y="464" width="32" height="48" rx="7" fill="#7aa85a"/><rect x="520" y="456" width="24" height="9" rx="3" fill="#4c1d33"/>
+<rect x="434" y="546" width="14" height="58" fill="#a8301f"/><rect x="450" y="538" width="18" height="66" fill="#2f6f78"/><rect x="470" y="552" width="13" height="52" fill="#ffe45c"/><rect x="485" y="542" width="16" height="62" fill="#6d2a40"/><path d="M506 604l14-58 15 4-14 54z" fill="#f58a6c"/></g>
+<g fill="#fff" opacity=".45"><rect x="438" y="474" width="5" height="30" rx="2"/><rect x="478" y="480" width="5" height="26" rx="2"/><rect x="520" y="470" width="5" height="34" rx="2"/></g></g>
+<!-- lamp -->
+<path d="M718 406h4v40h-4z" fill="#4c1d33"/><path d="M690 472q0-28 30-28t30 28z" fill="#a8301f"/><ellipse cx="720" cy="473" rx="15" ry="9" fill="#fffbe0"/>
+<!-- table -->
+<path d="M590 628h316v15H590z" fill="#8a4a3f"/><path d="M590 643h316v6H590z" fill="#5f2f2f"/><path d="M606 649h14v66h-14zM876 649h14v66h-14z" fill="#6f3a33"/>
+<!-- laptop -->
+<path d="M632 526q0-9 9-9h144q9 0 9 9v96H632z" fill="#3a2436"/><path d="M640 525h146v89H640z" fill="url(#scr)"/>
+<rect x="650" y="534" width="126" height="21" rx="4" fill="#a8301f"/><g fill="#fff"><rect x="650" y="562" width="38" height="19" rx="3"/><rect x="694" y="562" width="38" height="19" rx="3"/><rect x="738" y="562" width="38" height="19" rx="3"/><rect x="650" y="587" width="38" height="19" rx="3"/><rect x="694" y="587" width="38" height="19" rx="3"/><rect x="738" y="587" width="38" height="19" rx="3"/></g>
+<path d="M616 620h194l8 8H608z" fill="#a99fa9"/>
+<!-- drive -->
+<path d="M808 624q14 6 22-4" fill="none" stroke="#22101d" stroke-width="4"/><ellipse cx="858" cy="612" rx="62" ry="34" fill="url(#lamp)"/>
+<path d="M828 602q0-7 7-7h46q7 0 7 7v26h-60z" fill="#ffe45c"/><path d="M828 616h60v12h-60z" fill="#e3bf2f"/><circle cx="877" cy="605" r="3.5" fill="#e9503a"/><rect x="836" y="602" width="26" height="4" rx="2" fill="#b8921c"/>
+<!-- stool -->
+<path d="M690 676h60v9h-60z" fill="#a8301f"/><path d="M698 685h7v32h-7zM735 685h7v32h-7z" fill="#5f2f2f"/>
+</svg></header>
+
+<main>
+<section class="band shelf" id="shelf"><div class="in">
+<div class="head"><h2>Stocked before you need it</h2><p>Most of what you look up in a bad week, already on the drive. The books open right away, even while the AI is still starting.</p></div>
+<div id="rows"></div>
+<p class="note">Cellar isn't made or endorsed by any of these projects. Sources and licenses are listed on the drive. You get the final list for your build before you pay.</p>
+</div></section>
+
+<section class="band plug" id="how"><div class="in two">
+<div><h2>Plug in. <span style="white-space:nowrap">Double-click.</span> Ask.</h2>
+<ol><li><h3>Plug it into a Windows computer</h3><p>There's one folder and one file to double-click. Linux works too, with one extra step. Mac is still being tested.</p></li>
+<li><h3>The library opens first</h3><p>Big buttons for the things people need in a hurry.</p></li>
+<li><h3>The AI wakes up by itself</h3><p>It picks the smartest AI your computer can handle. The first start can take 10 minutes or more.</p></li></ol></div>
+<div aria-label="The start screen"><div class="screen"><div class="ui"><strong>What do you need?</strong><div class="talk">Talk to the AI<span>Type a question, press Enter.</span></div><ul id="tiles"></ul></div></div><div class="base"></div></div>
+</div></section>
+
+<section class="band mem"><div class="in">
+<div class="head"><h2>It fits the computer you have</h2><p>More memory means a smarter AI. Cellar checks yours and chooses. If one won't start, it tries the next one down.</p></div>
+<div class="bars" id="bars"></div></div></section>
+
+<section class="band talks" id="talk"><div class="in"><h2>Straight answers</h2><dl id="faq"></dl></div></section>
+
+<section class="band order" id="order"><div class="in two">
+<div><h2>One drive, built for you</h2><div class="price">$349</div><p>2 TB portable drive, loaded, checked file by file, and mailed to you in the US.</p>
+<ul><li>Built by hand after you order, so allow three to four weeks.</li><li>Nothing to pay today. We confirm your price, contents and ship date first.</li><li>Change your mind before it ships and you get all your money back.</li></ul></div>
+<form id="f"><h3>Ask for yours</h3>
+<label for="name">Name<input id="name" autocomplete="name" required></label>
+<label for="mail">Email<input id="mail" type="email" autocomplete="email" required></label>
+<label for="pc">Your computer<select id="pc"><option>Windows</option><option>Linux</option><option>Mac</option><option>Not sure</option></select></label>
+<label for="msg">Anything special you want on it?<textarea id="msg"></textarea></label>
+<button class="btn dark" type="submit">Write my order email</button><p id="out" role="status"></p></form>
+</div></section>
+</main>
+<footer><div class="in"><b>Cellar</b><p>The AI can be wrong and still sound sure. Cellar is a reference library, not medical, legal or safety advice, and it doesn't replace emergency services. If you can reach 911, call 911.</p><p>Cellar is sold by <a href="/" style="color:inherit">Northclerk</a>. This page sets no cookies and has no trackers. Its lettering loads from Google Fonts, so Google sees your IP address. Your order email comes to us only when you press send, and we use it only to answer you and build your drive. Questions, or want your email deleted: <a href="mailto:michaelwichmann9%2Bcellar@gmail.com" style="color:inherit;overflow-wrap:anywhere">michaelwichmann9+cellar@gmail.com</a></p></div></footer>
+
+<script>{
+const CONTACT="michaelwichmann9+cellar@gmail.com";
+const $=i=>document.getElementById(i);
+const jars=[
+["All of Wikipedia","English, with pictures. More than you could read in a lifetime.","#f6b352"],
+["Medical encyclopedia","Conditions, injuries and medicines, written for health workers.","#f2867a"],
+["Army field manuals","Shelter, water, first aid, navigation and engines.","#9cc07a"],
+["Home canning guide","The USDA's full guide to putting up food safely.","#ffe45c"],
+["Map of the USA","Look around the whole country without a signal.","#8fcfd0"],
+["Fix-it answers","Real questions and answers on cars, houses and electronics.","#f6b352"],
+["Garden and radio","Growing food, and talking to people far away.","#9cc07a"],
+["Several AIs","From small and quick to big and careful. All run on your computer.","#f2867a"]];
+const jar=j=>`<div class="jar"><i style="--c:#8f6f86"></i><div style="--g:${j[2]}"><h3>${j[0]}</h3><p>${j[1]}</p></div></div>`;
+$("rows").innerHTML=[0,4].map(n=>`<div class="row">${jars.slice(n,n+4).map(jar).join("")}</div>`).join("");
+$("tiles").innerHTML=["Someone is hurt","Someone is sick","Clean water","Food","Fix a car","Fix a house","Make power","Radio","Map"].map(t=>`<li>${t}</li>`).join("");
+$("bars").innerHTML=[["8 GB","Small AI","Short, simple answers. Runs on most laptops.",38,"#f58a6c"],["16 GB","Medium AI","Clearer steps and better follow-up answers.",58,"#ffb59b"],["24 GB","Large AI","Handles harder questions and longer plans.",78,"#c4ead8"],["32 GB or more","Largest AI","The best one for home computers.",100,"#ffe45c"]]
+.map(b=>`<div class="bar"><b>${b[0]}</b><div style="--w:${b[3]}%;--b:${b[4]}">${b[1]}<span>${b[2]}</span></div></div>`).join("");
+$("faq").innerHTML=[
+["Can I trust the AI?","Not blindly. It can be wrong and sound sure. That's why the books are on the drive: anything that could hurt someone, check there."],
+["Does it ever need the internet?","No. Nothing to sign up for, no subscription, and your questions stay on your computer."],
+["What do I need besides the drive?","A working computer with 8 GB of memory, and a way to power it. The drive can't run by itself."],
+["Couldn't I make this myself?","Yes. Most of it is free to download. You're paying for the sorting, the setup, the checking and one button that works."],
+["Is it a flash drive?","No, a portable hard drive. Keep it dry and padded, and plug it in once a year."],
+["Why the wait?","We don't keep a pile in a warehouse. Yours is loaded with current files after you order, then every file is checked."]]
+.map(q=>`<div><dt>${q[0]}</dt><dd>${q[1]}</dd></div>`).join("");
+$("f").addEventListener("submit",e=>{e.preventDefault();const o=$("out");
+ if(!CONTACT){o.textContent="This is a preview. Orders aren't connected yet.";return}
+ const body=`Hi, I'd like a Cellar drive.\n\nName: ${$("name").value}\nEmail: ${$("mail").value}\nComputer: ${$("pc").value}\nSpecial requests: ${$("msg").value||"none"}`;
+ o.textContent=`Your email app should open with the order filled in. Press send there. If it doesn't open, write to ${CONTACT}.`;
+ location.href=`mailto:${CONTACT.replace("+","%2B")}?subject=${encodeURIComponent("Cellar order")}&body=${encodeURIComponent(body)}`});
+}</script>
+</body></html>

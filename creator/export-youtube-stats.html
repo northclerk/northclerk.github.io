@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="northclerk-build" content="7c2595af0c7d1fae57a7a1fc13a8ab4643cea3391cfad7ea6d67002f2d19179b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; frame-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to download your YouTube stats as a file (one row per video)</title>
+<meta name="description" content="Step by step: export your per-video YouTube stats from YouTube Studio's Insights page in Advanced mode, what the 500-row limit means, and what to check in the file before you use it.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://northclerk.com/creator/export-youtube-stats.html">
+<link rel="icon" type="image/svg+xml" href="app/icon.svg">
+<link rel="stylesheet" href="app/app.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="logo" href="./"><img src="app/icon.svg" width="28" height="28" alt=""><span>Creator Desk</span></a><nav class="tabs" aria-label="Page"><a href="#steps">Steps</a><a href="#limits">Limits</a><a href="#check">Check the file</a></nav><a class="btn small primary" href="app/">Open the app</a></header>
+<main id="main" class="page">
+  <section class="hero">
+    <h1>How to download your YouTube stats as a file</h1>
+    <p>YouTube Studio can give you a spreadsheet with one row per video: views, watch time and more. It takes a few minutes on a computer. Here is how, plus the limits YouTube does not put on the screen.</p>
+  </section>
+
+  <section id="steps" class="card">
+    <h2>The steps</h2>
+    <ol>
+      <li>On a computer, sign in to <b>YouTube Studio</b>.</li>
+      <li>In the left menu, choose <b>Insights</b>. If you remember a page called <b>Analytics</b>, this is it: YouTube renamed it on desktop.</li>
+      <li>Under any report, choose <b>Advanced mode</b> (on some reports the link says <b>See more</b>).</li>
+      <li>Set the date range. The full list of ranges is only offered in Advanced mode. For a picture of your whole channel, pick the longest range, such as Lifetime.</li>
+      <li>Check that the table lists your videos, one row per video. If it shows one row per day instead, look above the table for a way to switch it to <b>Content</b> or <b>Video</b>. The label may differ on your screen.</li>
+      <li>At the top, choose <b>Export current view</b> and pick a file format. CSV opens in any spreadsheet. A CSV download can arrive as a ZIP with more than one file in it.</li>
+    </ol>
+    <p class="hint">Source for the menu names, the Advanced mode steps and the limit below: YouTube Help, “Learn how to use Advanced Mode for insights reports” and “Get started with YouTube Insights”, read on 26 December 2026. YouTube changes these screens from time to time.</p>
+  </section>
+
+  <section id="limits" class="card">
+    <h2>The limits</h2>
+    <ul>
+      <li><b>500 rows per download.</b> YouTube caps a downloaded report at 500 rows. If your channel has more videos than that in the date range, one file will not hold them all. Narrow the date range and export more than once, or use YouTube's Reporting API if you code.</li>
+      <li><b>A computer works best.</b> Advanced mode and the export are described for YouTube Studio on desktop.</li>
+      <li><b>Deleted videos.</b> YouTube says data from deleted videos still counts in channel totals, so the rows in your file may add up to less than the total on the Insights page.</li>
+    </ul>
+  </section>
+
+  <section id="check" class="card">
+    <h2>Check the file before you use it</h2>
+    <p>We have opened real YouTube exports that creators published, and two things are worth knowing.</p>
+    <ul>
+      <li><b>Hidden characters in the column names.</b> One real export had 23 invisible characters (soft hyphens) inside its column names, so “Video publish time” was not the plain text it looks like. A spreadsheet shows it normally, but a formula, script or app that looks for the column by name can miss it. If a tool says it cannot find your date column, this is a likely reason. Retyping the column name fixes it.</li>
+      <li><b>Daily files are a different thing.</b> Some YouTube reports have one row per day, not one row per video. If the same video appears on many rows, you exported a daily view. Switch the table back to one row per video and export again.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>What to do with it</h2>
+    <p>The file is yours to use in any spreadsheet. If you want it read for you, Creator Desk takes this file as it is, ZIP included, and shows which videos beat your own normal, what they have in common, and what to make next. It runs in your browser and is built so that it cannot send your data out.</p>
+    <div class="row"><a class="btn primary" href="app/#sample">Try it on a sample channel</a><a class="btn" href="./">What Creator Desk does</a></div>
+    <p class="hint">Free to try, no account. The full version is $29, paid once.</p>
+  </section>
+</main>
+<footer class="foot"><p>Creator Desk is made by <a href="../">Northclerk</a>. It is not connected with YouTube, TikTok, Instagram or Facebook. <a href="../privacy.html">Privacy</a></p></footer>
+<script src="page.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+/* Remembers a partner's code on this device, with the date of the click, so it can be shown at
+   checkout while it is still recent. The dates are kept per code, so a click on one partner's link
+   never extends another's. Nothing is sent. */
+(function () { try { var r = new URLSearchParams(location.search).get('ref'); if (!r || !/^[A-Za-z0-9-]{2,24}$/.test(r)) return; r = r.toUpperCase(); var m = {}; try { m = JSON.parse(localStorage.getItem('creator-desk-ref-at') || '{}'); } catch (e) { m = {}; } if (!m || typeof m !== 'object' || Array.isArray(m)) m = {}; m[r] = Date.now(); var o = {}; Object.keys(m).filter(function (k) { return typeof m[k] === 'number' && isFinite(m[k]); }).sort(function (a, b) { return m[b] - m[a]; }).slice(0, 5).forEach(function (k) { o[k] = m[k]; }); localStorage.setItem('creator-desk-ref', r); localStorage.setItem('creator-desk-ref-at', JSON.stringify(o)); } catch (e) { /* private mode */ } })();
